@@ -1,0 +1,1 @@
+Welcome to the dsiaffiliates wiki! This is the place to post information have discussion about DSI Affiliate related project, events, competitions, and other activities.  Feel free to participate in discussion, start new pages, post links to interesting information, and otherwise make use of the wiki.
