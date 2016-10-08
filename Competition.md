@@ -6,7 +6,7 @@ Use this page to suggest problems/topics for competition team.  If you have an i
 
 **Team Ideas**
 
-(Starting adding ideas and sign-up for team)
+(Starting adding ideas for other questions/data sources, and sign-up for teams)
 
 
 
