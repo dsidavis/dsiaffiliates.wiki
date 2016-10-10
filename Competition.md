@@ -6,7 +6,7 @@ Use this page to suggest problems/topics for competition team.  If you have an i
 
 **Team Ideas**
 
-(Starting adding ideas for other questions/data sources, and sign-up for teams)
+1. CENTURY Experiment database - develop streamlined method for extracting and validating 23+ years of UC Davis' Russell Ranch datasets from an Access database (100-year experiment of cropping system rotations exploring GHG mitigation and C-sequestration, fertility and irrigation, drought, soil and crop responses, tillage, operations and energy use, etc.), creating metadata, and converting to more user-friendly format that is less prone to structure errors: Kristina Wolf (I can provide access to the, well, Access database). 
 
 
 
