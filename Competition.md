@@ -8,5 +8,8 @@ Use this page to suggest problems/topics for competition team.  If you have an i
 
 1. CENTURY Experiment database - develop streamlined method for extracting and validating 23+ years of UC Davis' Russell Ranch datasets from an Access database (100-year experiment of cropping system rotations exploring GHG mitigation and C-sequestration, fertility and irrigation, drought, soil and crop responses, tillage, operations and energy use, etc.), creating metadata, and converting to more user-friendly format that is less prone to structure errors: Kristina Wolf (I can provide access to the, well, Access database). 
 
+2. Database on China and social change - The objective of learning is to use GIS techniques to map out social change indicators, such as divorce rate. in different regions in China across time. Datasets include: China Boundary data (provincial, prefectural and city -level boundaries) from 1949 to 2014, Individual-level Census data from 1982, 1990, 2005, and various other data sources such as statistical year books, Econ Census to describe economic and social characteristics of regions in China. (Jingjing Chen can provide data access.)
+
+
 
 
