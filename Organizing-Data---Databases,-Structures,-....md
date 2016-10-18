@@ -21,5 +21,6 @@ See http://nosql-database.org/. These include
 * HBase (used in Hadoop)
 * Cassandra
 * Amazon SimpleDB
+* Graph databases
 
 Column oriented databases are slightly different and include MonetDB.
