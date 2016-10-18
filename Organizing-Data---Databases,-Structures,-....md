@@ -24,3 +24,10 @@ See http://nosql-database.org/. These include
 * Graph databases
 
 Column oriented databases are slightly different and include MonetDB.
+
+# Relational Databases
+
+Relational databases use tables to store information, as opposed to flat files (like .csvs). The standard fields and records are represented as columns (fields) and rows (records) in a table.
+
+From [How Stuff Works' article on relational databases:](http://computer.howstuffworks.com/question599.htm)
+> Relational databases are created using a special computer language, structured query language (SQL), that is the standard for database interoperability. SQL is the foundation for all of the popular database applications available today, from Access to Oracle.
