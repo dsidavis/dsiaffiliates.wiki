@@ -10,6 +10,6 @@ Use this page to suggest problems/topics for competition team.  If you have an i
 
 2. Database on China and social change - The objective of learning is to use GIS techniques to map out social change indicators, such as divorce rate. in different regions in China across time. Datasets include: China Boundary data (provincial, prefectural and city -level boundaries) from 1949 to 2014, Individual-level Census data from 1982, 1990, 2005, and various other data sources such as statistical year books, Econ Census to describe economic and social characteristics of regions in China. (Jingjing Chen can provide data access.)
 
-
+3.  How much time are our legislators spending on the presidential campaign?  Similar to investigations that have been done on [lost instructional time in schools](http://neatoday.org/2015/02/26/u-s-students-losing-18-million-days-instruction-due-suspensions/), I'm interested in the question of how much of our legislator's work time is lost to the national election campaign.  The data for this would be tough to find - I've only contacted one Congressperson's office so far, but they suggested that we'd have to contact each congressperson individually to see if they'd be willing to release the schedules, since they're not subject to FOIA requests.  But [President's past schedules](https://www.whitehouse.gov/21stcenturygov/tools/schedule) are available, so perhaps we could start there.  - Myfanwy Johnston (@Myfanwy)
 
 
