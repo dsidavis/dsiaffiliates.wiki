@@ -1,10 +1,12 @@
 ## Problem
 
 Matt Espe's R code stopped working.
-From R, it sends a query to a Web site
-  https://power.larc.nasa.gov/cgi-bin/agro.cgi
-that people typically use interactively in a Web browser.
-The page allows one to specify a start and end data, latitude
+From R, it sends a query to a Web site:
+
+https://power.larc.nasa.gov/cgi-bin/agro.cgi
+
+People typically use this interactively in a Web browser.
+The page allows one to specify a start and end date, latitude
 and longitude and which data/columns you want returned.
 
 Matt's code worked for several years.
@@ -14,29 +16,28 @@ One thing that changed is the site switched requests from HTTP to HTTPS.
 ## Strategy for solving this.
 
 We took the quick/direct "try and see" approach 
-to see if we could resolve this rapidly. 
-And it worked.
-So rather than discussing the big picture "what are you trying
-to do", we just went for what is failing and can we change one
-or two things to get it to work.
-This isn't always a very good approach. But it can be worth
-trying for 10 minutes  or so to see if we can get things working again.
+to see if we could resolve this rapidly rather than discussing the big picture "what are you trying
+to do." We just went for what is failing and can we change one
+or two things to get it to work. And it worked.
+
+*This isn't always a very good approach. But it can be worth
+trying for 10 minutes  or so to see if we can get things working again.*
 
 ### Steps
 
   + In the Web browser, check the service still works.
   
   + When it does, open the Developer tools in the Web browser
-   and the Network panel specifically and rerun the query.
+   and the Network panel specifically and rerun the query. *Most web browsers have this tool. In Chrome, you can right-click and select "Inspect" (or Ctl+Shift+I)*
 
   + Examine the details of the top-level request.
-   Is it a GET or  POST
-   What are the parameters being sent ?
+   Is it a GET or  POST (What does this mean? http://www.w3schools.com/TAGS/ref_httpmethods.asp)
+   What are the parameters being sent?
    Are there cookies in the request?
    What is the user-agent?
    The referer page?
 
-  + In R, issue the query but with verbose = TRUE in the HTTP request options
+  + In R, issue the query but with ``verbose = TRUE`` in the HTTP request options
   This allows us to see more details about the communication between R and the server.
 
   + This showed that the SSL certificates were found, that the client connected to the server.
@@ -48,11 +49,11 @@ trying for 10 minutes  or so to see if we can get things working again.
 
   + We looked at the parameters being sent across.  These were identical, except
   
-  + the R request had an additional parameter p="..."
+  + the R request had an additional parameter ``p="..."``
   
   + the Web browser request included the parameter submit=Yes
 
-  + We added the submit=Yes, and removed the p="...".
+  + We added the ``submit=Yes``, and removed the ``p="..."``.
   
 **That worked.**
 
