@@ -49,9 +49,9 @@ trying for 10 minutes  or so to see if we can get things working again.*
 
   + We looked at the parameters being sent across.  These were identical, except
   
-  + the R request had an additional parameter ``p="..."``
+    + the R request had an additional parameter ``p="..."``
   
-  + the Web browser request included the parameter submit=Yes
+    + the Web browser request included the parameter submit=Yes
 
   + We added the ``submit=Yes``, and removed the ``p="..."``.
   
