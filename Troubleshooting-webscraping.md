@@ -92,13 +92,13 @@ Why not?
 
 Look at the form description ``desc[[1]]``. It doesn't have a button in there.
 That is because ``getHTMLFormDescription()`` discards these. 
-We have to tell it not to with
+We have to tell it not to with:
 
 ```
 desc = getHTMLFormDescription(doc, dropButtons = FALSE)
 ```
 
-This keeps the buttons and submit=Yes gets added.
+This keeps the buttons and ``submit=Yes`` gets added.
 However, the request still fails to give the results we want.
 
 Again, looking at the details of the request and comparing them to those in
@@ -118,17 +118,19 @@ consistent with/valid inputs specified in the form.
 For good reason, this expands the values provided by the user
 to the matching complete form specified in the form.
 In this case, the HTML has
+
 ``
  <option>31
+
  </select>
 ``
 
-So the HTML parser puts the \n after the 31 and before the </select> with the 
+So the HTML parser puts the \n after the 31 and before the ``</select>`` with the 
 This is because there is no closing ``</option>`` as there should be.
-So "31\n" is the last of the permisible values.
+So "31\n" is the last of the permissible values.
 
 We fix this in the RHTMLForms package to trim the white space of the <option>
 values when they are taken from the content of the node, not the value=".." attribute
-of the <option> node.
+of the ``<option>`` node.
 
-Then things work fine!
+**Then things work fine!**
