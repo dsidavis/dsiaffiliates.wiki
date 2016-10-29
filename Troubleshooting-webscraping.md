@@ -22,8 +22,8 @@ or two things to get it to work.
 This isn't always a very good approach. But it can be worth
 trying for 10 minutes  or so to see if we can get things working again.
 
-
 ### Steps
+
   + In the Web browser, check the service still works.
   
   + When it does, open the Developer tools in the Web browser
@@ -44,7 +44,7 @@ trying for 10 minutes  or so to see if we can get things working again.
 
   + We added the cookie (cut-and-paste from the browser), the user agent and the refer page to the request from R.
   
-Still no success.
+**Still no success.**
 
   + We looked at the parameters being sent across.  These were identical, except
   
@@ -54,9 +54,11 @@ Still no success.
 
   + We added the submit=Yes, and removed the p="...".
   
-That worked.
+**That worked.**
 
 ------------
+
+## Different approach
 
 Matt had written the function by hand. However, he also used
 the RHTMLForms package to programmatically generate a function
@@ -81,14 +83,14 @@ This didn't work either.
 
 So we attempted to have it add submit=Yes.
 This comes from the buttons in the HTML form.
-So we used the addSubmit = TRUE in the call to createFunction().
+So we used the ``addSubmit = TRUE`` in the call to ``createFunction()``.
 That also didn't work.
-Again, we use verbose = TRUE to show the details of the request.
-The submit=Yes was not included.
+Again, we use ``verbose = TRUE`` to show the details of the request.
+The ``submit=Yes`` was not included.
 Why not?
 
-Look at the form description desc[[1]]. It doesn't have a button in there.
-That is because getHTMLFormDescription() discards these. 
+Look at the form description ``desc[[1]]``. It doesn't have a button in there.
+That is because ``getHTMLFormDescription()`` discards these. 
 We have to tell it not to with
 
 ```
@@ -96,11 +98,11 @@ desc = getHTMLFormDescription(doc, dropButtons = FALSE)
 ```
 
 This keeps the buttons and submit=Yes gets added.
-However, the request still fails to gve the results we want.
+However, the request still fails to give the results we want.
 
 Again, looking at the details of the request and comparing them to those in
 the Network panel of the Web browser.
-We see de=31%0A&....
+We see ``de=31%0A&``....
 The de is the end day of the month. This is 31 by default.
 What is the %0A.  This is a URL-encoding of \n the newline character.
 Where did this come from.
@@ -109,16 +111,19 @@ We can specify the value "31" ourselves.
 However that doesn't change things which is odd?
 We can debug how this all works and see where the \n is added.
 
-The short answer is that the formQuery() function checks the values
+The short answer is that the ``formQuery()`` function checks the values
 provided by the user and the default values and checks they are 
 consistent with/valid inputs specified in the form.
 For good reason, this expands the values provided by the user
-to the matchining complete form specified in the form.
+to the matching complete form specified in the form.
 In this case, the HTML has
+``
  <option>31
  </select>
+``
+
 So the HTML parser puts the \n after the 31 and before the </select> with the 
-This is because there is no closing </option> as there should be.
+This is because there is no closing ``</option>`` as there should be.
 So "31\n" is the last of the permisible values.
 
 We fix this in the RHTMLForms package to trim the white space of the <option>
