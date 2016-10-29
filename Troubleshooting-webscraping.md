@@ -11,7 +11,7 @@ and longitude and which data/columns you want returned.
 
 Matt's code worked for several years.
 Then a month or so ago it broke.
-One thing that changed is the site switched requests from HTTP to HTTPS.
+One thing that changed is the site switched requests from HTTP to HTTPS *(not sure the difference? https://en.wikipedia.org/wiki/HTTPS.)*
 
 ## Strategy for solving this.
 
@@ -25,7 +25,7 @@ trying for 10 minutes  or so to see if we can get things working again.*
 
 ### Steps
 
-  + In the Web browser, check the service still works.
+  + In the Web browser, check the service still works. (This is the equivalent of checking that the computer is plugged in. No use troubleshooting code if the web service is down.)
   
   + When it does, open the Developer tools in the Web browser
    and the Network panel specifically and rerun the query. *Most web browsers have this tool. In Chrome, you can right-click and select "Inspect" (or Ctl+Shift+I)*
@@ -65,6 +65,8 @@ Matt had written the function by hand. However, he also used
 the RHTMLForms package to programmatically generate a function
 from the HTML form. 
 
+The RHTMLForms package can parse an online form for input fields and valid inputs, and can be a useful way to create a function that will submit an online form. However, it cannot parse HTTPS forms without help from functions in the RCurl package.
+
 ```
 library(RHTMLForms)
 library(RCurl)
@@ -80,15 +82,16 @@ my_fun = createFunction(desc[[1]])
 my_fun(ys = 1995, ye = 1995, lat = 39.5, lon = -121.5, .opts = list(verbose = TRUE))
 ```
 
-This didn't work either.
+**This didn't work either.**
 
-So we attempted to have it add submit=Yes.
-This comes from the buttons in the HTML form.
+So we attempted to have it add ``submit=Yes``.
+This comes from the buttons in the original HTML form.
 So we used the ``addSubmit = TRUE`` in the call to ``createFunction()``.
-That also didn't work.
+
+**That also didn't work.**
+
 Again, we use ``verbose = TRUE`` to show the details of the request.
-The ``submit=Yes`` was not included.
-Why not?
+The ``submit=Yes`` was not included. Why not?
 
 Look at the form description ``desc[[1]]``. It doesn't have a button in there.
 That is because ``getHTMLFormDescription()`` discards these. 
@@ -104,9 +107,9 @@ However, the request still fails to give the results we want.
 Again, looking at the details of the request and comparing them to those in
 the Network panel of the Web browser.
 We see ``de=31%0A&``....
-The de is the end day of the month. This is 31 by default.
-What is the %0A.  This is a URL-encoding of \n the newline character.
-Where did this come from.
+The "de" is the end day of the month. This is 31 by default.
+What is the %0A.  This is a URL-encoding of \n, the newline character.
+Where did this come from?
 
 We can specify the value "31" ourselves.
 However that doesn't change things which is odd?
@@ -117,7 +120,7 @@ provided by the user and the default values and checks they are
 consistent with/valid inputs specified in the form.
 For good reason, this expands the values provided by the user
 to the matching complete form specified in the form.
-In this case, the HTML has
+In this case, the HTML has:
 
 ``
  <option>31
@@ -129,8 +132,10 @@ So the HTML parser puts the \n after the 31 and before the ``</select>`` with th
 This is because there is no closing ``</option>`` as there should be.
 So "31\n" is the last of the permissible values.
 
-We fix this in the RHTMLForms package to trim the white space of the <option>
+We fix this in the RHTMLForms package to trim the white space of the ``<option>``
 values when they are taken from the content of the node, not the value=".." attribute
 of the ``<option>`` node.
 
 **Then things work fine!**
+
+Since Duncan owns the RHTMLForms package, the fix was implemented straight to the source. If it were not a package under our control, we could have created a pull request with the package repo.
