@@ -123,11 +123,8 @@ to the matching complete form specified in the form.
 In this case, the HTML has:
 
 ``
-
  <option>31  
-
  </select>
-
 ``
 
 So the HTML parser puts the \n after the 31 and before the ``</select>`` with the 
