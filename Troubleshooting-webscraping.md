@@ -1,3 +1,5 @@
+## Problem
+
 Matt Espe's R code stopped working.
 From R, it sends a query to a Web site
   https://power.larc.nasa.gov/cgi-bin/agro.cgi
@@ -9,7 +11,7 @@ Matt's code worked for several years.
 Then a month or so ago it broke.
 One thing that changed is the site switched requests from HTTP to HTTPS.
 
-Strategy for solving this.
+## Strategy for solving this.
 
 We took the quick/direct "try and see" approach 
 to see if we could resolve this rapidly. 
@@ -21,33 +23,45 @@ This isn't always a very good approach. But it can be worth
 trying for 10 minutes  or so to see if we can get things working again.
 
 
-Steps
-+ In the Web browser, check the service still works.
-+ When it does, open the Developer tools in the Web browser
+### Steps
+  + In the Web browser, check the service still works.
+  
+  + When it does, open the Developer tools in the Web browser
    and the Network panel specifically and rerun the query.
-+ Examine the details of the top-level request.
+
+  + Examine the details of the top-level request.
    Is it a GET or  POST
    What are the parameters being sent ?
    Are there cookies in the request?
    What is the user-agent?
    The referer page?
-+ In R, issue the query but with verbose = TRUE in the HTTP request options
+
+  + In R, issue the query but with verbose = TRUE in the HTTP request options
   This allows us to see more details about the communication between R and the server.
-+ This showed that the SSL certificates were found, that the client connected to the server.
+
+  + This showed that the SSL certificates were found, that the client connected to the server.
   But something was not working from R.
-+ We added the cookie (cut-and-paste from the browser), the user agent and the refer page to the request from R.
-  Still no success.
-+ We looked at the parameters being sent across.  These were identical, except
+
+  + We added the cookie (cut-and-paste from the browser), the user agent and the refer page to the request from R.
+  
+Still no success.
+
+  + We looked at the parameters being sent across.  These were identical, except
+  
   + the R request had an additional parameter p="..."
+  
   + the Web browser request included the parameter submit=Yes
 
-+ We added the submit=Yes, and removed the p="...".
-  That worked.
+  + We added the submit=Yes, and removed the p="...".
+  
+That worked.
 
+------------
 
 Matt had written the function by hand. However, he also used
 the RHTMLForms package to programmatically generate a function
 from the HTML form. 
+
 ```
 library(RHTMLForms)
 library(RCurl)
@@ -62,6 +76,7 @@ my_fun = createFunction(desc[[1]])
 
 my_fun(ys = 1995, ye = 1995, lat = 39.5, lon = -121.5, .opts = list(verbose = TRUE))
 ```
+
 This didn't work either.
 
 So we attempted to have it add submit=Yes.
@@ -75,9 +90,11 @@ Why not?
 Look at the form description desc[[1]]. It doesn't have a button in there.
 That is because getHTMLFormDescription() discards these. 
 We have to tell it not to with
+
 ```
 desc = getHTMLFormDescription(doc, dropButtons = FALSE)
 ```
+
 This keeps the buttons and submit=Yes gets added.
 However, the request still fails to gve the results we want.
 
@@ -104,8 +121,8 @@ So the HTML parser puts the \n after the 31 and before the </select> with the
 This is because there is no closing </option> as there should be.
 So "31\n" is the last of the permisible values.
 
-
 We fix this in the RHTMLForms package to trim the white space of the <option>
 values when they are taken from the content of the node, not the value=".." attribute
 of the <option> node.
+
 Then things work fine!
