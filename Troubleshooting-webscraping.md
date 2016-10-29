@@ -122,10 +122,10 @@ For good reason, this expands the values provided by the user
 to the matching complete form specified in the form.
 In this case, the HTML has:
 
-``
+```
  <option>31   
  </select>
-``
+```
 
 So the HTML parser puts the \n after the 31 and before the ``</select>`` with the 
 This is because there is no closing ``</option>`` as there should be.
