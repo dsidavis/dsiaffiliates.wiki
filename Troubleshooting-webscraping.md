@@ -123,8 +123,7 @@ to the matching complete form specified in the form.
 In this case, the HTML has:
 
 ``
- <option>31</br>
-
+ <option>31  
  </select>
 ``
 
