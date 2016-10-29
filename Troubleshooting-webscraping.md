@@ -31,7 +31,7 @@ trying for 10 minutes  or so to see if we can get things working again.*
    and the Network panel specifically and rerun the query. *Most web browsers have this tool. In Chrome, you can right-click and select "Inspect" (or Ctl+Shift+I)*
 
   + Examine the details of the top-level request.
-   Is it a GET or  POST (What does this mean? http://www.w3schools.com/TAGS/ref_httpmethods.asp)
+   Is it a GET or  POST *(What does this mean? http://www.w3schools.com/TAGS/ref_httpmethods.asp)*
    What are the parameters being sent?
    Are there cookies in the request?
    What is the user-agent?
