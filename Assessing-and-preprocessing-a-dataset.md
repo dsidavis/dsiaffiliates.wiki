@@ -48,5 +48,35 @@ Your dataset might be too big to even load in your computer. You might need to s
 ### A good plot is often an efficient way of answering some of the above questions.
 [Add link to visualization methods page]
 
+# Preprocessing of a dataset (cleaning, visualization)
+
+If the need to clean the data ever arises, what are common concerns?
+
+## Common string problems
+* leading/trailing spaces
+    + commong solution: remove any whitespace characters on either end of the string
+        - Python: 
+    ```python
+        # Remove leading whitespace characters (whitespace to the left)
+        my_string = mystring.lstrip()
+        # Remove trailing whitespace characters (whitespace to the right)
+        my_string = my_string.rstrip()
+        # Remove whitespace characters on both sides
+        my_string = my_string.strip()
+    ```
+
+* inconsistent capitalization
+    + common solution: lowercase everything
+        - Python: `my_string = my_string.lower()`
 
 
+
+* typos, spelling mistakes
+    common solution: dictionary-checking
+
+* encoding (latin-1, ascii, utf-8)
+    to process text, converting to unicode is generally a good idea
+
+## Common numeric problems
+
+[please add common numeric problems]
