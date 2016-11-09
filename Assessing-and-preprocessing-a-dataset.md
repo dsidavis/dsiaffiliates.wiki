@@ -30,6 +30,7 @@ For numeric values:
 
 In general:
 * Are there surprising values, that look like outliers/errors?
+* Do you have variables that are identifiers?  Have you checked that they are actually unique?
 
 ### Is the dataset complete? Are there missing entries/values?
 If so, how are missing values represented?
